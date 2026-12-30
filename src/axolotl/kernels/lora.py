@@ -243,18 +243,18 @@ class LoRA_MLP(torch.autograd.Function):
         gate_weight, up_weight, down_weight = ctx.weights
 
         # Transpose all LoRA matrices
-        gate_A, gate_B = (
-            gate_A.t() if gate_A is not None else None,
-            gate_B.t() if gate_B is not None else None,
-        )
-        up_A, up_B = (
-            up_A.t() if up_A is not None else None,
-            up_B.t() if up_B is not None else None,
-        )
-        down_A, down_B = (
-            down_A.t() if down_A is not None else None,
-            down_B.t() if down_B is not None else None,
-        )
+        if gate_A is not None:
+            gate_A = gate_A.t()
+        if gate_B is not None:
+            gate_B = gate_B.t()
+        if up_A is not None:
+            up_A = up_A.t()
+        if up_B is not None:
+            up_B = up_B.t()
+        if down_A is not None:
+            down_A = down_A.t()
+        if down_B is not None:
+            down_B = down_B.t()
 
         # Reshape inputs
         batch, seq_len, hd = X.shape
@@ -311,7 +311,7 @@ class LoRA_MLP(torch.autograd.Function):
             del up_weight
 
             # Note the .to(dtype) only where mixing LoRA with base weights
-            if up_A is not None:
+            if up_A is not None and up_B is not None:
                 dX += grad_up @ up_B.to(dtype).t() @ (up_scale * up_A.to(dtype).t())
 
             # Gate projection gradients
@@ -319,7 +319,7 @@ class LoRA_MLP(torch.autograd.Function):
             dX += grad_gate @ gate_weight.t()
             del gate_weight
 
-            if gate_A is not None:
+            if gate_A is not None and gate_B is not None:
                 dX += (
                     grad_gate
                     @ gate_B.to(dtype).t()
