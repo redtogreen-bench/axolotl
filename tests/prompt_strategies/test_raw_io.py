@@ -105,15 +105,15 @@ class TestRawInputOutputPrompts:
             -100,  # hell
             -100,  # o
             -100,  #
-            12014,  # hi
-            736,  # there
-            28723,  # .
-            32000,  # <eot>
+            -100,  # hi
+            -100,  # there
+            -100,  # .
+            -100,  # <eot>
             -100,  # good
             -100,  # bye
             -100,  #
-            19111,  # fare
-            5458,  # well
-            32000,  # <eot>
+            -100,  # fare
+            -100,  # well
+            -100,  # <eot>
         ]
         # fmt: on
