@@ -13,8 +13,8 @@ USE_UV = "--uv" in sys.argv[1:]
 
 v = V(torch.__version__)
 
-# no cut-cross-entropy support for torch < 2.4.0
-if v < V("2.4.0"):
+# no cut-cross-entropy support for torch < 2.7.0
+if v < V("2.7.0"):
     print("")
     sys.exit(0)
 
